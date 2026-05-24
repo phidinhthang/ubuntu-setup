@@ -19,31 +19,7 @@ Switch to the user for the rest of setup, or run as root and fix ownership at th
 
 ---
 
-## 2. Restore data from old instance
-
-If migrating from another instance, rsync the home directory across while both
-instances are running (outbound SSH from the old instance works even if inbound
-is broken):
-
-```bash
-# Run from the OLD instance
-rsync -avz --progress \
-  --exclude='.cache' \
-  --exclude='.nv' \
-  --exclude='.nx' \
-  /home/dinhthang/ \
-  root@<NEW_IP>:/home/dinhthang/ \
-  -e "ssh -p <NEW_PORT>"
-
-# Then fix ownership on the new instance
-chown -R dinhthang:dinhthang /home/dinhthang
-```
-
-If restoring from scratch (no old instance), continue with the sections below.
-
----
-
-## 3. System packages
+## 2. System packages
 
 ```bash
 sudo apt-get update -qq
@@ -55,7 +31,7 @@ sudo apt-get install -y \
 
 ---
 
-## 4. uv (Python package manager)
+## 3. uv (Python package manager)
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -64,7 +40,7 @@ source $HOME/.local/bin/env  # or re-login
 
 ---
 
-## 5. Claude Code
+## 4. Claude Code
 
 ```bash
 # Requires Node.js
@@ -75,7 +51,7 @@ npm install -g @anthropic-ai/claude-code
 
 ---
 
-## 6. fzf shell integration
+## 5. fzf shell integration
 
 If fzf was installed via apt but shell integration is missing:
 
@@ -86,7 +62,7 @@ git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
 
 ---
 
-## 7. tmux-resurrect
+## 6. tmux-resurrect
 
 ```bash
 git clone https://github.com/tmux-plugins/tmux-resurrect ~/tmux-resurrect
@@ -94,7 +70,7 @@ git clone https://github.com/tmux-plugins/tmux-resurrect ~/tmux-resurrect
 
 ---
 
-## 8. Shell configuration
+## 7. Shell configuration
 
 `~/.bashrc` additions (append to end):
 
@@ -120,10 +96,9 @@ run-shell ~/tmux-resurrect/resurrect.tmux
 
 ---
 
-## 9. SSH keys
+## 8. SSH keys
 
-Either copy from the old instance (included in the rsync above via `~/.ssh/`) or
-generate a new key pair:
+Generate a new key pair:
 
 ```bash
 ssh-keygen -t ed25519 -C "dinhthang" -f ~/.ssh/id_ed25519
@@ -133,7 +108,7 @@ Add the public key to any services that need it (GitHub, remote servers, etc.).
 
 ---
 
-## 10. NoMachine (remote GUI access)
+## 9. NoMachine (remote GUI access)
 
 See [`../nomachine-setup/NOMACHINE_SETUP.md`](../nomachine-setup/NOMACHINE_SETUP.md)
 for the full guide.
@@ -162,7 +137,7 @@ sudo /usr/NX/bin/nxserver --restart
 
 ---
 
-## 11. Verify
+## 10. Verify
 
 ```bash
 nvcc --version          # CUDA compiler
